@@ -503,6 +503,16 @@ img.ao-vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;ob
 .dest,.nichos,.aud,.voz,.passos,.serv{padding-top:44px;padding-bottom:84px}.dest{padding-top:8px}.pedir{padding-top:44px;padding-bottom:54px}
 .bloco:last-child:nth-child(odd){width:100%}.subs{padding:4px 6px 12px 38px}.via .atravessa{scale:.6}.zap{bottom:12px}.views b{font-size:18vw}}
 @media (min-width:761px) and (max-width:1010px){.capa .prof{font-size:20px}.dobra .legenda{font-size:24px}}
+/* selo que gira na capa */
+.fim-capa{display:flex;align-items:center;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)}.fim-capa .frase-capa{margin:0;padding:0;border:0;flex:1;font-size:16.500px;line-height:1.36}
+.selo{flex:none;width:112px;height:112px}.selo svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 9px rgba(69,38,41,.25))}
+.selo text{font:600 22px var(--corpo);fill:#FFF6EA}.gira-selo{transform-origin:100px 100px;animation:gira-selo 18s linear infinite}@keyframes gira-selo{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gira-selo{animation:none}}
+@media (min-width:761px){.capa h1.nome{font-size:70px;margin-bottom:10px}.capa .prof{margin-top:14px}}
+@media (min-width:761px) and (max-width:1010px){.capa h1.nome{font-size:58px}.fim-capa{gap:10px}.fim-capa .frase-capa{font-size:15.500px}}
+@media (max-width:760px){.capa h1.nome{font-size:54px}.fim-capa{gap:10px;margin-top:9px;padding-top:9px}.fim-capa .frase-capa{font-size:15px;line-height:1.32}}
+.dobra .dir{transition:border-radius .5s}.capa:not(.aberta) .dobra .dir{border-radius:34px}
+@media (max-width:760px){.capa h1.nome{font-size:47px;margin:0 0 7px}.ola{font-size:31px}.dobra .m2{font-size:25px}.capa .prof{font-size:21px;margin-top:8px}.fim-capa{margin-top:7px;padding-top:8px}.dobra .esq{padding-top:10px;padding-bottom:10px}.selo{width:110px;height:110px}}
 </style>
 </head>
 <body>
@@ -522,7 +532,7 @@ img.ao-vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;ob
       <div class="vira"><div class="pg esq">
         <p class="manus ola" data-t>Prazer,</p><h1 class="nome" id="nome"></h1>
         <p class="manus m2"><span data-t>de São Paulo</span> <span data-t>para a sua marca</span></p>
-        <p class="prof" data-t>Atriz, Influencer e *UGC Creator*</p><p class="frase-capa" id="capaFrase"></p>
+        <p class="prof" data-t>Atriz, Influencer e *UGC Creator*</p><div class="fim-capa"><p class="frase-capa" id="capaFrase"></p><div class="selo"><svg viewBox="0 0 200 200" role="img" aria-label="Brilho, aluna Rafa Chagas"><circle cx="100" cy="100" r="98" fill="#A23244"/><circle cx="100" cy="100" r="93" fill="none" stroke="#CFA15A" stroke-width="2"/><circle cx="100" cy="100" r="54" fill="none" stroke="#CFA15A" stroke-width="1.5"/><g class="gira-selo"><path id="voltaSelo" d="M100 100m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" fill="none"/><text><textPath href="#voltaSelo" textLength="406" lengthAdjust="spacing" data-t>BRILHO ✦ ALUNA RAFA CHAGAS ✦</textPath></text></g><path d="M100 62c5 26 12 33 38 38c-26 5-33 12-38 38c-5-26-12-33-38-38c26-5 33-12 38-38z" fill="#EBC98D"/></svg></div></div>
       </div><div class="fora vidro" aria-hidden="true"><p class="hora">9:41</p><p class="aviso"><img src="midia/capas/cachos.jpg" alt=""><span><b>Amanda Persona</b><span data-t>Oi! Vamos gravar juntos?</span></span></p></div></div>
     </div>
   </div>
@@ -825,7 +835,7 @@ const DADOS = {
 const TRADUCOES = {
   // Menu e botões
   "Luz, câmera e a sua marca!": ["Lights, camera and your brand!", "¡Luces, cámara y tu marca!"], "de São Paulo": ["from São Paulo", "de São Paulo"], "para a sua marca": ["to your brand", "para tu marca"], "Atriz, Influencer e *UGC Creator*": ["Actress, Influencer and *UGC Creator*", "Actriz, Influencer y *UGC Creator*"], "Oi! Vamos gravar juntos?": ["Hi! Shall we film together?", "¡Hola! ¿Grabamos juntos?"], "Clique em um nicho e os vídeos aparecem logo abaixo.": ["Click a niche and the videos show up right below.", "Haz clic en un nicho y los videos aparecen justo abajo."], "Serviços": ["Services", "Servicios"],
-  "Início": ["Home", "Inicio"], "Sobre": ["About", "Sobre mí"], "Audiência": ["Audience", "Audiencia"], "Vídeos": ["Videos", "Videos"], "Nichos": ["Niches", "Nichos"], "Bastidores": ["Gear", "Equipo"], "Marcas": ["Brands", "Marcas"], "Como funciona": ["How it works", "Cómo funciona"], "Contato": ["Contact", "Contacto"],
+  "BRILHO ✦ ALUNA RAFA CHAGAS ✦": ["BRILHO ✦ RAFA CHAGAS STUDENT ✦", "BRILHO ✦ ALUMNA RAFA CHAGAS ✦"], "Início": ["Home", "Inicio"], "Sobre": ["About", "Sobre mí"], "Audiência": ["Audience", "Audiencia"], "Vídeos": ["Videos", "Videos"], "Nichos": ["Niches", "Nichos"], "Bastidores": ["Gear", "Equipo"], "Marcas": ["Brands", "Marcas"], "Como funciona": ["How it works", "Cómo funciona"], "Contato": ["Contact", "Contacto"],
   "Fale comigo": ["Contact me", "Contáctame"], "Ver meus vídeos": ["Watch my videos", "Ver mis videos"], "Solicitar proposta": ["Request a quote", "Solicitar propuesta"], "Ver meu Instagram": ["See my Instagram", "Ver mi Instagram"], "Abrir no Instagram": ["Open on Instagram", "Abrir en Instagram"], "abre no Instagram": ["opens on Instagram", "se abre en Instagram"], "assistir": ["watch", "ver"],
   // Capa e fitas
   "Amanda Persona · portfólio UGC": ["Amanda Persona · UGC portfolio", "Amanda Persona · portafolio UGC"],
